@@ -2,6 +2,11 @@
 
 Newest first. A **Re-run setup** line means repos configured on an earlier version need `/monterro-product-process:setup` again.
 
+## 0.16.0, 2026-12-07
+
+- **Integration questions are sorted by what they decide, not by being about a system** (product ticket standard v1.18). grill-preview's bucket rule now counts an external system and the people relying on it as observers, so what information crosses, in which direction and which side is right in a disagreement are product questions; protocol, format, mapping, retries and credentials stay engineering. A mixed question is split. Integration facts are looked up in CONTEXT.md and the decisions folder before the code. In one blind run each way on a Vipps ticket, the old rule did not send these questions to engineering: it did not ask them. The new rule asked them and bucketed them product.
+- **Check 5 says in words that what crosses an integration passes.** The gate already passed it in a blind run on 0.15.3; the note makes it explicit and keeps the fix walk from proposing its removal. An endpoint or a payload format is still implementation. The L template's prompt line gains the integration item. Nothing to re-run.
+
 ## 0.15.3, 2026-11-24
 
 - **The grill passes prototype-ticket's `Needs component` line.** Check 5 failed it as a binding build requirement, so a ticket that had just been through prototype-ticket bounced on that skill's own output. It is part of an illustrative reference and passes; `(not yet proposed)` becomes a note for engineering. Nothing to re-run.

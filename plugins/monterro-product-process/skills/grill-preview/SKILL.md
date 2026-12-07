@@ -25,6 +25,7 @@ Fetch the ticket through the read tools of `tracker.kind` only, by ID or link, o
 
 Run the `grilling` method from the engineer's chair, against the engineering repo, as `grill-with-docs` would:
 
+- **An integration's product facts come from product sources first.** Why an external system is connected, what the customer was promised about it and what information is meant to cross are looked up in CONTEXT.md and the decisions folder before the code. When only the code answers, record the fact with its source and add a note that no product source covers it: the code shows what crosses today, never why.
 - **Facts are looked up, never asked.** Anything the code, the ADRs, the glossary or CONTEXT.md answers is resolved by reading it and listed under Facts with its source (`path:line`). A fact that changes the ticket's meaning (an acceptance scenario that cannot occur, a claim the code contradicts) also becomes a question.
 - **Round 1 is the frontier**: every decision whose prerequisites are settled by the ticket or by a fact.
 - **Later rounds are projected.** Assume the recommended answer to each earlier question and recompute the frontier. Mark these rounds as projected: a real answer can reshape them.
@@ -34,11 +35,18 @@ For each question record: round, a short title, the question as the grill would 
 
 ## 3. Bucket every question
 
-One rule, applied per question:
+One rule, applied per question. An **observer** is anyone outside our own system: a user, and also an external system we exchange information with and the people who rely on it (a vendor, a customer's accountant, a partner).
 
-- **product**: the answer changes what a user sees or can do, or what an acceptance scenario says. The ticket should have settled it.
-- **engineering**: the answer changes only how the system does it. This is what the grill is for.
+- **product**: the answer changes what an observer sees, receives or can do, or what an acceptance scenario says. The ticket should have settled it.
+- **engineering**: the answer changes only how the system does it; no observer could tell two answers apart. This is what the grill is for.
 - **boundary**: both are true (visible error states, ordering and collation rules, thresholds, retention, permissions, vocabulary that is a UI label as well as a domain term), or the ticket settles it in a way the code makes questionable.
+
+**Integrations.** A question is never engineering because it is about a system. Sort it by what it decides:
+
+- **product**: why the integration exists and for whom; which partner; what information crosses, and in which direction; which side is right when the two disagree; how current the other side needs it to be; what the customer is told when the other side is down or refuses; who sets it up and who holds the agreement.
+- **engineering**: protocol, authentication, wire format, field names and mapping, retries, idempotency, where credentials live, the fake.
+
+A question that mixes the two (which fields go in the request) is split: what the other side learns is product, how it is encoded is engineering. Bucket each half.
 
 Give the one-line reason for the bucket. For a product or boundary question, name the ticket section it belongs in and the check from `product-grill-with-docs/references/checks.md` it bears on, if any. Pick the bucket on the rule, not on who would enjoy answering it.
 

@@ -1,6 +1,6 @@
 # Readiness checks
 
-The readiness checklist of the Monterro product ticket standard at **v1.17**, as pass/fail rules. This file is the standard the grill uses unless `standard` in the config names a company's own. Numbers are stable; skills and evals refer to them. Applies-to column: S means the check runs for S-tier tickets; all others run for M and L only.
+The readiness checklist of the Monterro product ticket standard at **v1.18**, as pass/fail rules. This file is the standard the grill uses unless `standard` in the config names a company's own. Numbers are stable; skills and evals refer to them. Applies-to column: S means the check runs for S-tier tickets; all others run for M and L only.
 
 Where a configured `standard` and this file disagree, the configured standard wins: say so in the verdict's line for engineering / CPO rather than grading against both.
 
@@ -24,4 +24,5 @@ Wherever a check below says "Note" or "noted", that is one line under **For engi
 Two notes on judgment:
 
 - Check 5 is about binding language. "The Accounts table" is a product surface, allowed. "The accounts endpoint" is implementation, rewritten at the observable altitude or kept as a line marked non-binding.
+- Check 5 and integrations (standard v1.18). What information crosses to or from an external system, in which direction, and which side is right when the two disagree are product decisions and pass: "the door system knows of a freeze by the next morning", "the payment provider receives the member's phone number and the amount, nothing else". How it crosses is implementation: an endpoint, a payload format, a field name, a retry policy. Never propose removing the first kind in the fix walk. An integration ticket that names none of them is worth a Note.
 - Check 11 reads CONTEXT.md's "Where this file is silent" section before noting a silence: one CONTEXT.md already admits is not news.
