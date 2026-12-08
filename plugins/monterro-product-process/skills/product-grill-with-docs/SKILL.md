@@ -23,7 +23,7 @@ The yardsticks, in this order:
 - The ticket standard: `references/checks.md`, the bundled pass/fail rules. When `standard` in the config names a company's own ticket standard, its readiness checklist wins where the two disagree. No `standard` key is the normal case and is never reported.
 - `context_file`: capabilities, principles, non-goals, product areas.
 - `decisions`: the folder of Product Decision Records (PDRs). Read its `README.md` index, then the PDRs in the product areas at hand; only `accepted` PDRs decide anything, a `proposed` one is reported as pending. Absent is fine and is reported as "no PDRs". A PDR the ticket itself points to (`See PDR-nnnn`) that is still `proposed` goes under Before handover as "accept before handover", with its owner: the decision binds nothing until a human accepts it. It is a reminder, never a failing check.
-- The engineering glossary. If unreachable, check 12 is skipped and skipped counts as failing. It is the only vocabulary source; nothing in the product repo stands in for it.
+- The engineering glossary, found the way `references/domain-docs.md` says: the engineering repo's own pointer first, then a glossary map, a root glossary, or the legacy names. From that repo read only the files that reference names. If the repo is unreachable, check 12 is skipped and skipped counts as failing. If it is readable and has no glossary yet, check 12 passes and nothing is said about it. It is the only vocabulary source; nothing in the product repo stands in for it.
 
 Then fetch the ticket through the MCP for `tracker.kind`, never another tracker's, by ID or link, or take pasted content. One ticket per run.
 

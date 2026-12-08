@@ -16,7 +16,7 @@ Three standing rules shape everything below:
 
 ## 1. Read the context, then the ticket
 
-Paths come from `.claude/monterro.json`: the tracker team or project from `tracker`, product areas, principles and non-goals from `context_file`, the engineering glossary from `glossary`. If the config is missing, say so in one sentence and stop.
+Paths come from `.claude/monterro.json`: the tracker team or project from `tracker`, product areas, principles and non-goals from `context_file`, the engineering glossary from `glossary`, found the way `references/domain-docs.md` says. If the config is missing, say so in one sentence and stop.
 
 The yardstick is the bundled `references/diagnosis-ladder.md`. When `standard` in the config names a company's own ticket standard, its section structure and readiness gate win where they differ. No `standard` key is the normal case and is never reported.
 

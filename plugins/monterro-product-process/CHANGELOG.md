@@ -2,6 +2,12 @@
 
 Newest first. A **Re-run setup** line means repos configured on an earlier version need `/monterro-product-process:setup` again.
 
+## 0.18.0, 2026-12-08
+
+- **The skills find the engineering repo's domain docs the way the mattpocock-skills do** (checked against v1.3.2). One bundled reference, `references/domain-docs.md`, in every skill that reads the glossary: the repo's own `docs/agents/domain.md` first, then a configured file, `GLOSSARY-MAP.md` with one glossary per context, a root `GLOSSARY.md`, and the legacy `CONTEXT.md` names. grill-preview also reads context-scoped ADRs and says so when a recommended answer contradicts one. The plugin still never writes or renames anything in the engineering repo.
+- **A repo with no glossary yet is no longer a failure** (product ticket standard v1.20). Check 12 passes silently when the engineering repo is readable and has no glossary; it is still skipped and failing when the repo cannot be reached.
+- **Setup asks for the engineering repo, not a glossary file**, and reports the layout it found. `glossary` may now name the repo folder. Existing configs that name a file keep working; nothing to re-run.
+
 ## 0.17.0, 2026-12-08
 
 - **The readiness gate asks the PM to confirm that all acceptance scenarios are in place** (product ticket standard v1.19). New check 13, at every tier: one question at the end of the fix walk, whether QA's scenarios are on the ticket. A yes passes; "not yet" leaves the ticket in discovery. It is the PM's word: nothing is read from or written to the ticket for it, and the templates do not change. Nothing to re-run.

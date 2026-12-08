@@ -12,7 +12,7 @@ Paths and the tracker come from `.claude/monterro.json`: `tracker` (team or proj
 
 ## 1. Read
 
-1. `context_file`: the product-area taxonomy, the non-goals, the segments. Then `glossary` if it resolves; if it does not, say so in the closing note.
+1. `context_file`: the product-area taxonomy, the non-goals, the segments. Then the engineering glossary, found the way `references/domain-docs.md` says. If the engineering repo is unreachable, say so in the closing note; if it is readable and has no glossary yet, say nothing.
 2. The decision records and every release note from the last twelve months. Read its `README.md` index, then the PDRs in the product areas at hand; only `accepted` PDRs decide anything, a `proposed` one is reported as pending.
 3. The tier templates.
 4. Every issue in the team's or project's `triage` state, fully, with attachments and comments. If `tracker.states.triage` is null, the project has no such state: skip this queue and say so in the closing note.

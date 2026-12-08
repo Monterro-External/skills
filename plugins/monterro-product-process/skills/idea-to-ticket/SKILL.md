@@ -12,7 +12,7 @@ The ticket is an issue in the tracker named by `tracker` in `.claude/monterro.js
 
 ## 1. Read
 
-The config, then `context_file` (product areas, non-goals, what already ships), the tier templates, and the existing tickets in the tracker team or project. If `glossary` resolves, read it; it is the only source of vocabulary. Read nothing else outside this repo, and no source code inside it. A defect is written as what the user sees, current and expected; its technical cause is engineering's to find after handover, and a cause the PM suggests is kept as one non-binding line.
+The config, then `context_file` (product areas, non-goals, what already ships), the tier templates, and the existing tickets in the tracker team or project. Find the engineering glossary the way `references/domain-docs.md` says and read it; it is the only source of vocabulary. Read nothing else outside this repo beyond the files that reference names, and no source code inside it. A defect is written as what the user sees, current and expected; its technical cause is engineering's to find after handover, and a cause the PM suggests is kept as one non-binding line.
 
 ## 2. Preserve
 

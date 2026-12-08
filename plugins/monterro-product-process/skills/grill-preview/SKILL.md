@@ -17,7 +17,7 @@ Three rules:
 
 ## 1. Load
 
-From `.claude/monterro.json`: the tracker block; `context_file`; `decisions`; `glossary`. The engineering repo is the repository `glossary` points into: read its `CLAUDE.md` or `AGENTS.md`, `docs/adr/`, the glossary, and the code the ticket touches. If the config is missing, say so in one sentence and stop.
+From `.claude/monterro.json`: the tracker block; `context_file`; `decisions`; `glossary`. The engineering repo, its glossary and its ADRs are found the way `references/domain-docs.md` says: read the repo's `CLAUDE.md` or `AGENTS.md`, the glossary or glossaries for the contexts the ticket touches, the system-wide ADRs and those contexts' own, and the code the ticket touches. This skill never asks, so in a multi-context repo where the context is unclear it reads every context the map lists and names them under notes. A recommended answer that contradicts an ADR says so in its first words ("Contradicts ADR-0007, but ...") and is always a question. If the config is missing, say so in one sentence and stop.
 
 Fetch the ticket through the read tools of `tracker.kind` only, by ID or link, or take pasted content. One ticket per run.
 

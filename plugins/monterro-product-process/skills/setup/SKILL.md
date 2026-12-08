@@ -22,7 +22,7 @@ Use the structured question tool if available. Defaults in brackets.
 2. If Linear: the team. If Jira: the site and the project key. Then read the project's issue types and statuses through the MCP (the transitions of any issue in it list every status) and propose a mapping from the standard's states to them, by name, for the person to confirm. Statuses the project lacks are mapped to null and named in the close as the thing to add in Jira.
 3. **Ticket templates**: the S, M and L templates every ticket is written in. Default to the `TEMPLATE-*.md` files found in step 1. If none were found, say so and offer: set them up now from the standard templates bundled with this plugin (default), point at existing templates by path, or skip. If the person skips, warn that idea-to-ticket and signal-triage stop until templates exist.
 4. **Reference file**: path to the CONTEXT.md every ticket is checked against [strategy/CONTEXT.md]
-5. **Engineering glossary**: path to the engineering repo's domain glossary, relative to this repo, or none [../<engineering-repo>/docs/domain-glossary.md]
+5. **Engineering repo**: path to the engineering repo, relative to this repo, or none [../<engineering-repo>]. Then look for its domain docs the way `references/domain-docs.md` says and tell the person what was found: the repo's own pointer, a glossary map with its contexts, one glossary, the legacy names, or no glossary yet. Write `glossary` as the file when exactly one glossary was found, and as the repo folder when the repo is multi-context or has no glossary yet, so the skills find one when engineering creates it. Never create, rename or edit anything in the engineering repo
 6. **Research folders**: where interview rounds live, one folder per round with the round's README, a `transcripts/` subfolder for the untouched recordings and a `notes/` subfolder for the write-ups, where synthesis reports go, and where usage-cohort analyses go [discovery/interviews, discovery/synthesis, discovery/usage-cohorts]
 7. **Signal channels**: the signals root, then for each channel the folder its export lives in, or none when the company has no such channel: NPS, reviews, in-product feedback, sales calls and lost deals, CSM notes, escalations. Then the support queue export (any format: JSONL, CSV, or one file per ticket) and, if the repo has one, a command that queries it; the request-channel export; where release notes go [signals, signals/<channel> for each channel found in step 1 and none for the rest, signals/support, no command, signals/requests, releases/release-notes]
 8. **Decision records**: the folder for Product Decision Records, product decisions that bind beyond one ticket, one file each [strategy/decisions]
@@ -37,7 +37,7 @@ Use the structured question tool if available. Defaults in brackets.
   "tracker": { "kind": "linear", "team": "...", "tier_label_group": "tier" },
   "context_file": "strategy/CONTEXT.md",
   "templates": { "S": "templates/TEMPLATE-S.md", "M": "templates/TEMPLATE-M.md", "L": "templates/TEMPLATE-L.md" },
-  "glossary": "../<engineering-repo>/docs/domain-glossary.md",
+  "glossary": "../<engineering-repo>/GLOSSARY.md",
   "standard": null,
   "interviews": "discovery/interviews",
   "synthesis": "discovery/synthesis",
