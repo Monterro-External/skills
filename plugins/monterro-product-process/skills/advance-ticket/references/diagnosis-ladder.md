@@ -36,9 +36,9 @@ Walk top to bottom; the diagnosis is the first stage whose exit condition fails.
 
 ## Stage 6: Grilling
 
-**Exit condition:** the readiness checks pass (the grill's `references/checks.md`, or the configured `standard`): no implementation detail, measurable success criteria, populated non-goals, error and regression scenarios present, no vague adjectives without numbers, three or fewer open questions, experience precedence declared, tier matches size, consistent with CONTEXT.md.
+**Exit condition:** the readiness checks pass (the grill's `references/checks.md`, or the configured `standard`): no implementation detail, measurable success criteria, populated non-goals, error and regression scenarios present, the PM's confirmation that all acceptance scenarios are in place, no vague adjectives without numbers, three or fewer open questions, experience precedence declared, tier matches size, consistent with CONTEXT.md.
 
-**Fails →** next action: run the grilling skill if present, otherwise apply the checklist inline and list each failing check with its smallest fix. CONTEXT.md silences are flagged as documentation gaps, not ticket defects.
+**Fails →** next action: run the grilling skill if present, otherwise apply the checklist inline and list each failing check with its smallest fix. CONTEXT.md silences are flagged as documentation gaps, not ticket defects. When QA has not yet added their acceptance scenarios, the next action is to ask them: draft that request.
 
 ## Stage 7: Handover
 

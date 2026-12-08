@@ -2,6 +2,11 @@
 
 Newest first. A **Re-run setup** line means repos configured on an earlier version need `/monterro-product-process:setup` again.
 
+## 0.17.0, 2026-12-08
+
+- **The readiness gate asks the PM to confirm that all acceptance scenarios are in place** (product ticket standard v1.19). New check 13, at every tier: one question at the end of the fix walk, whether QA's scenarios are on the ticket. A yes passes; "not yet" leaves the ticket in discovery. It is the PM's word: nothing is read from or written to the ticket for it, and the templates do not change. Nothing to re-run.
+- **Check 6 runs at S in the gate's own list.** The checks table has applied it to S since standard v1.12, but the skill's list of S checks left it out.
+
 ## 0.16.0, 2026-12-07
 
 - **Integration questions are sorted by what they decide, not by being about a system** (product ticket standard v1.18). grill-preview's bucket rule now counts an external system and the people relying on it as observers, so what information crosses, in which direction and which side is right in a disagreement are product questions; protocol, format, mapping, retries and credentials stay engineering. A mixed question is split. Integration facts are looked up in CONTEXT.md and the decisions folder before the code. In one blind run each way on a Vipps ticket, the old rule did not send these questions to engineering: it did not ask them. The new rule asked them and bucketed them product.

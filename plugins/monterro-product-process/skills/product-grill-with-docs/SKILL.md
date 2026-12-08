@@ -31,15 +31,17 @@ Then fetch the ticket through the MCP for `tracker.kind`, never another tracker'
 
 Walk `references/checks.md` top to bottom and record pass, fail or skipped for each, with a one-line reason for anything other than pass. Run all of them: the PM wants the whole bill at once, because fixing one and re-running for the next is the slow way.
 
-For an S, only checks 1, 2, 5, 7, 10, 11 and 12 apply. The rest are marked not-applicable.
+Check 13 is the exception: the ticket cannot answer it. Record it as `to confirm`; step 4 asks.
+
+For an S, only checks 1, 2, 5, 6, 7, 10, 11, 12 and 13 apply. The rest are marked not-applicable.
 
 Checks 11 and 12 read outside the ticket. A contradiction with CONTEXT.md, a decision-record entry in the ticket's product area, or the glossary's meaning of a term fails. Where those sources are silent on something the ticket asserts, the ticket does not fail; note it in one line for engineering / CPO, and only when it is worth recording. The one exception is a domain term the glossary lacks: check 12 passes it only when the ticket defines it under Proposed terms, and a defined term still goes to engineering as a glossary gap.
 
 ## 3. First verdict
 
-All applicable checks pass: go to step 5.
+All applicable checks pass and only check 13 is `to confirm`: go to step 4 for that one question.
 
-Any check fails or is skipped: open with one line, the count and the kind of work, such as "Fails 4 of 12, all wording fixes plus one missing link." Then go to step 4. Do not print the failing checks as a list first; step 4 shows them one at a time.
+Any check fails or is skipped: open with one line, the count and the kind of work, such as "Fails 4 of 13, all wording fixes plus one missing link." Then go to step 4. Do not print the failing checks as a list first; step 4 shows them one at a time. Check 13 is not counted in that opening line.
 
 ## 4. Fix together, one check at a time
 
@@ -53,11 +55,13 @@ Then ask with the structured question tool where the client has one, otherwise a
 
 On an apply, or on the PM's own wording, edit only that section of the ticket through the tracker MCP, say in one line what changed, and move to the next check. On a skip, move on; it stays failing. A skipped check (an unreachable glossary) cannot be fixed here: name it and move on without asking.
 
+**Check 13 comes last**, after every other check has been walked, because a fix can change the scenarios. One question, no proposed text: "Are all acceptance scenarios in place, with QA's added?" Two options: yes, they are all in; not yet. A yes passes the check and nothing is written to the ticket. "Not yet", or no answer where nobody is there to ask, leaves it failing with the fix "QA adds their scenarios".
+
 You draft and the PM decides. Never apply a fix the PM has not chosen, and never edit a section no failing check named.
 
 ## 5. Final verdict
 
-After the walk, fetch the ticket again and run every applicable check on the text as it now stands, not on what you remember editing. A fix can break another check.
+After the walk, fetch the ticket again and run every applicable check on the text as it now stands, not on what you remember editing. A fix can break another check. Check 13 keeps the answer the PM gave in this session; never ask it twice in one run.
 
 All applicable checks pass: set status `ready-for-handover`, remove the `needs-more-info` label if present, post the verdict, and say the ticket is now with engineering: an engineer reads it at handover and routes it to grill-with-docs or wayfinder, or sends it back.
 
