@@ -41,7 +41,7 @@ Checks 11 and 12 read outside the ticket. A contradiction with CONTEXT.md, a dec
 
 All applicable checks pass and only check 13 is `to confirm`: go to step 4 for that one question.
 
-Any check fails or is skipped: open with one line, the count and the kind of work, such as "Fails 4 of 13, all wording fixes plus one missing link." Then go to step 4. Do not print the failing checks as a list first; step 4 shows them one at a time. Check 13 is not counted in that opening line.
+Any check fails or is skipped: open with one line, the count and the kind of work, such as "Fails 4 of 12, all wording fixes plus one missing link." Then go to step 4. Do not print the failing checks as a list first; step 4 shows them one at a time. The count is out of the checks that apply at the ticket's tier, leaving check 13 out of both numbers: 8 for an S, 12 for an M or L.
 
 ## 4. Fix together, one check at a time
 

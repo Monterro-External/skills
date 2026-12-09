@@ -2,6 +2,13 @@
 
 Newest first. A **Re-run setup** line means repos configured on an earlier version need `/monterro-product-process:setup` again.
 
+## 0.19.0, 2026-12-09
+
+- **Several engineering repos, each with its own vocabulary** (product ticket standard v1.21). A new optional config key, `glossaries`, maps each product area to a repo and, where that repo has a glossary map, a context. A ticket is graded against its own area's glossary and no other. Shared words are assumed to be duplicated across repos, so there is no shared glossary; work with no product area yet reads them all. Setup asks for every repo and proposes the mapping. Single-repo configs are unchanged. **Re-run setup** only if you have more than one engineering repo or a glossary map.
+- **grill-preview reports drift.** Where a word the ticket uses is defined differently in another area's glossary, the report says so in one line under notes, for engineering. The gate does not check this.
+- **`_Avoid_` lines count as rejected synonyms** in the vocabulary check.
+- **Check 12 has a rule for what a domain term is.** A word is graded only when the glossary marks it (an entry, an `_Avoid_` word, or bold inside a definition) or the ticket introduces it as the new thing its Intent adds. Everything else is ordinary language. Before this, four blind runs on one ticket split three to one on whether "charge" needed a definition.
+
 ## 0.18.0, 2026-12-08
 
 - **The skills find the engineering repo's domain docs the way the mattpocock-skills do** (checked against v1.3.2). One bundled reference, `references/domain-docs.md`, in every skill that reads the glossary: the repo's own `docs/agents/domain.md` first, then a configured file, `GLOSSARY-MAP.md` with one glossary per context, a root `GLOSSARY.md`, and the legacy `CONTEXT.md` names. grill-preview also reads context-scoped ADRs and says so when a recommended answer contradicts one. The plugin still never writes or renames anything in the engineering repo.
